@@ -1,0 +1,425 @@
+- browser: cloud
+- declared sites:
+  - docs.google.com
+- receipts:
+  - None
+- report:
+  - status: completed
+  - summary: Both jobs are done, read only — nothing was edited, changed, run or deleted in any file. The Apps Script project "Data Entry Auto" was already open in tab t2, signed in as ajit Kumar (ajit24912@gmail.com).
+    
+    JOB 1 — Index.html: total 432 lines (confirmed by jumping to the end, where line 432 is "</html>"). Because it is longer than 400 lines, only the first 400 lines are transcribed below, exactly as shown, in order, with line numbers. Blank lines are shown as "(blank)". Wraps were joined into their numbered line using the gutter-number check (a row with no gutter number is a wrap of the numbered line above it). The file is the "Register to sheet" page: a <style> block (lines 8–66), the page body with a section box, camera/photo buttons, a reading-mode selector and a save bar (lines 67–104), and a <script> block (lines 105–432) that handles photos, photo quality, reading and saving.
+    
+    1: <!DOCTYPE html>
+    2: <html>
+    3: <head>
+    4: <base target="_top">
+    5: <meta charset="utf-8">
+    6: <meta name="viewport" content="width=device-width, initial-scale=1">
+    7: <title>Register to sheet</title>
+    8: <style>
+    9:   :root {
+    10:     --bg: #f5f6f7; --card: #ffffff; --ink: #1b2330; --muted: #5d6877; --line: #d9dee5;
+    11:     --accent: #1f4e79; --accent-ink: #ffffff;
+    12:     --ok-bg: #e3f3e8; --ok-ink: #14532d;
+    13:     --new-bg: #fdf0cf; --new-ink: #6b4a00;
+    14:     --chk-bg: #fbe1e1; --chk-ink: #7f1d1d;
+    15:   }
+    16:   @media (prefers-color-scheme: dark) {
+    17:     :root {
+    18:       --bg: #12161c; --card: #1b212b; --ink: #e8ecf1; --muted: #9aa5b4; --line: #2e3745;
+    19:       --accent: #6aa3d6; --accent-ink: #0b1118;
+    20:       --ok-bg: #16352a; --ok-ink: #a7e3bd;
+    21:       --new-bg: #3b3012; --new-ink: #f3d98b;
+    22:       --chk-bg: #3d1c1c; --chk-ink: #f5b5b5;
+    23:     }
+    24:   }
+    25:   * { box-sizing: border-box; }
+    26:   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    27:   main { max-width: 720px; margin: 0 auto; padding: 16px; }
+    28:   h1 { font-size: 20px; font-weight: 600; margin: 4px 0 4px; }
+    29:   .tip { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+    30:   .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    31:   button, .btn { font: inherit; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 10px 14px; cursor: pointer; }
+    32:   button.primary, .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+    33:   button:disabled { opacity: .5; cursor: default; }
+    34:   button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    35:   .hidden { display: none; }
+    36:   select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 9px 8px; }
+    37:   #section { flex: 1; min-width: 220px; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+    38:   #msg { margin: 12px 0; color: var(--muted); min-height: 24px; }
+    39:   #msg.err { color: var(--chk-ink); background: var(--chk-bg); padding: 8px 10px; border-radius: 6px; }
+    40: (blank)
+    41:   .photo { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+    42:   .photo img { width: 72px; height: 72px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); flex: none; }
+    43:   .photo .info { flex: 1; min-width: 0; font-size: 14px; }
+    44:   .photo .warn { color: var(--new-ink); background: var(--new-bg); border-radius: 4px; padding: 2px 6px; margin-top: 4px; display: inline-block; }
+    45:   .photo .bad { color: var(--chk-ink); background: var(--chk-bg); }
+    46:   .photo .good { color: var(--ok-ink); background: var(--ok-bg); }
+    47:   .photo button { padding: 4px 10px; font-size: 14px; }
+    48:   .row { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    49:   .row.off { opacity: .45; }
+    50:   .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    51:   .badge { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+    52:   .OK { background: var(--ok-bg); color: var(--ok-ink); }
+    53:   .NEW { background: var(--new-bg); color: var(--new-ink); }
+    54:   .CHECK { background: var(--chk-bg); color: var(--chk-ink); }
+    55:   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    56:   .full { grid-column: 1 / -1; }
+    57:   label { display: block; font-size: 13px; color: var(--muted); }
+    58:   input[type=text], input[type=number], input[type=date], .row select {
+    59:     width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin-top: 2px;
+    60:   }
+    61:   .inc { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink); }
+    62:   .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    63:   .hint { color: var(--muted); font-size: 12px; }
+    64:   #savebar { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 14px; display: none; }
+    65:   #savebar button { width: 100%; }
+    66: </style>
+    67: </head>
+    68: <body>
+    69: <main>
+    70:   <h1>Register to sheet</h1>
+    71:   <p class="tip">Hold the phone straight above the register, good light, all columns in one frame. You can add up to 6 photos and read them together.</p>
+    72: (blank)
+    73:   <div class="bar">
+    74:     <input id="section" list="sections" type="text" placeholder="Section, e.g. DRILL (empty = read from photo)" autocomplete="off">
+    75:     <datalist id="sections"></datalist>
+    76:   </div>
+    77: (blank)
+    78:   <div class="bar">
+    79:     <label class="btn primary" for="cam">Open camera</label>
+    80:     <label class="btn" for="pick">Choose photos</label>
+    81:     <select id="mode" aria-label="Reading mode">
+    82:       <option value="fast">Fast</option>
+    83:       <option value="accurate">More accurate</option>
+    84:     </select>
+    85:   </div>
+    86:   <input id="cam" class="hidden" type="file" accept="image/*" capture="environment">
+    87:   <input id="pick" class="hidden" type="file" accept="image/*" multiple>
+    88: (blank)
+    89:   <div id="photos"></div>
+    90:   <div class="bar">
+    91:     <button id="read" class="primary" disabled>Read photo</button>
+    92:     <button id="clear" class="hidden">Remove all</button>
+    93:   </div>
+    94: (blank)
+    95:   <div id="msg" role="status"></div>
+    96:   <div id="rows"></div>
+    97:   <div id="savebar">
+    98:     <label>Use one date for all rows (optional, leave empty to keep the register date)
+    99:       <input type="date" id="forceDate" style="width:100%;margin:2px 0 8px; font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px; background:var(--card);color:var(--ink)">
+    100:     </label>
+    101:     <button id="save" class="primary">Save rows to sheet</button>
+    102:   </div>
+    103: </main>
+    104: (blank)
+    105: <script>
+    106: var MAX_PHOTOS = 6;
+    107: var photos = []; // {name, data, mime, preview, size, width, height, issues, error}
+    108: var rows = [];
+    109: var lastInfo = null;
+    110: (blank)
+    111: function $(id) { return document.getElementById(id); }
+    112: // any script error is shown on the page so it can be seen and reported
+    113: (blank)
+    114: window.addEventListener('error', function (e) {
+    115:   var box = document.getElementById('msg');
+    116:   if (box) { box.textContent = 'Page error: ' + e.message; box.className = 'err'; }
+    117: });
+    118: (blank)
+    119: function say(text, isError) {
+    120:   var box = $('msg');
+    121:   box.textContent = text || '';
+    122:   box.className = isError ? 'err' : '';
+    123: }
+    124: (blank)
+    125: function esc(s) {
+    126:   return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) {
+    127:     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    128:   });
+    129: }
+    130: (blank)
+    131: (blank)
+    132: // ---- section box ----
+    133: (blank)
+    134: google.script.run
+    135:   .withSuccessHandler(function (names) {
+    136:     names.forEach(function (name) {
+    137:       var o = document.createElement('option');
+    138:       o.value = name;
+    139:       $('sections').appendChild(o);
+    140:     });
+    141:     try {
+    142:       var last = localStorage.getItem('section');
+    143:       if (last) $('section').value = last;
+    144:     } catch (e) { /* storage can be blocked, ignore */ }
+    145:   })
+    146:   .getSections();
+    147: $('section').addEventListener('change', function () {
+    148:   try { localStorage.setItem('section', $('section').value); } catch (e) { /* ignore */ }
+    149: });
+    150: (blank)
+    151: (blank)
+    152: (blank)
+    153: // ---- photo quality ----
+    154: // Numbers were checked on real register photos: sharp ones gave 400+ for sharpness,
+    155: // a mild blur gave under 150, and a photo at a third of the light gave a brightness under 60.
+    156: (blank)
+    157: function photoQuality(img, width, height) {
+    158:   var issues = [];
+    159:   if (Math.max(width, height) < 1200) {
+    160:     issues.push('Photo is small, move closer or use the full camera resolution.');
+    161:   }
+    162:   try {
+    163:     var w = 640;
+    164:     var h = Math.max(3, Math.round(img.height * w / img.width));
+    165:     var canvas = document.createElement('canvas');
+    166:     canvas.width = w;
+    167:     canvas.height = h;
+    168:     var ctx = canvas.getContext('2d');
+    169:     ctx.drawImage(img, 0, 0, w, h);
+    170:     var d = ctx.getImageData(0, 0, w, h).data;
+    171: (blank)
+    172:     var gray = new Float32Array(w * h);
+    173:     var total = 0;
+    174:     for (var i = 0; i < w * h; i++) {
+    175:       gray[i] = 0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2];
+    176:       total += gray[i];
+    177:     }
+    178:     var mean = total / (w * h);
+    179: (blank)
+    180:     var sum = 0, sumSq = 0, n = 0;
+    181:     for (var y = 1; y < h - 1; y++) {
+    182:       for (var x = 1; x < w - 1; x++) {
+    183:         var p = y * w + x;
+    184:         var v = 4 * gray[p] - gray[p - 1] - gray[p + 1] - gray[p - w] - gray[p + w];
+    185:         sum += v; sumSq += v * v; n++;
+    186:       }
+    187:     }
+    188:     var sharp = n ? sumSq / n - (sum / n) * (sum / n) : 0;
+    189: (blank)
+    190:     if (mean < 90) issues.push('Photo is dark, use more light.');
+    191:     else if (mean > 235) issues.push('Photo is too bright or has glare, tilt the phone a little.');
+    192:     if (sharp < 100) issues.push('Photo looks blurry, hold the phone steady and tap the screen to focus.');
+    193:   } catch (e) {
+    194:     // no quality numbers on this browser, skip the check
+    195:   }
+    196:     return issues;
+    197:   }
+    198: (blank)
+    199: (blank)
+    200: // ---- adding photos ----
+    201: (blank)
+    202: function addPhoto(file) {
+    203:   if (!file) return;
+    204:   if (photos.length >= MAX_PHOTOS) { say('You can add up to ' + MAX_PHOTOS + ' photos at a time.', true); return; }
+    205: (blank)
+    206:   var item = { name: 'Photo ' + (photos.length + 1), data: '', mime: 'image/jpeg', size: file.size, width: 0, height: 0, issues: [], error: '', preview: '' };
+    207:   item.preview = URL.createObjectURL(file);
+    208:   photos.push(item);
+    209:   drawPhotos();
+    210: (blank)
+    211:   var img = new Image();
+    212:   img.onload = function () {
+    213:     item.width = img.width;
+    214:     item.height = img.height;
+    215:     item.issues = photoQuality(img, img.width, img.height);
+    216:     drawPhotos();
+    217:     try {
+    218:       // phone cameras give very big photos, shrink them but keep enough detail for handwriting
+    219:       var maxSide = 2400;
+    220:       var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+    221:       var canvas = document.createElement('canvas');
+    222:       canvas.width = Math.round(img.width * scale);
+    223:       canvas.height = Math.round(img.height * scale);
+    224:       canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    225:       item.data = canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
+    226:       item.mime = 'image/jpeg';
+    227:       drawPhotos();
+    228:     } catch (e) {
+    229:       useOriginal(file, item);
+    230:     }
+    231:   };
+    232:   img.onerror = function () { useOriginal(file, item); };
+    233:   img.src = item.preview;
+    234: }
+    235: (blank)
+    236: // the browser could not shrink it, so the file is sent as it is
+    237: function useOriginal(file, item) {
+    238:   if (file.size > 12 * 1048576) {
+    239:     item.error = 'Too big (' + (file.size / 1048576).toFixed(1) + ' MB). Lower the camera resolution.';
+    240:     drawPhotos();
+    241:     return;
+    242:   }
+    243:   var reader = new FileReader();
+    244:   reader.onload = function () {
+    245:     item.data = String(reader.result).split(',')[1];
+    246:     item.mime = file.type || 'image/jpeg';
+    247:     drawPhotos();
+    248:   };
+    249:   reader.onerror = function () { item.error = 'Could not open this photo.'; drawPhotos(); };
+    250:   reader.readAsDataURL(file);
+    251: }
+    252: (blank)
+    253: function drawPhotos() {
+    254:   $('photos').innerHTML = photos.map(function (p, i) {
+    255:     var size = (p.size / 1048576).toFixed(1) + ' MB' + (p.width ? ', ' + p.width + 'x' + p.height : '');
+    256:     var state = p.error ? '<div class="warn bad">' + esc(p.error) + '</div>'
+    257:       : !p.data ? '<div class="warn">Preparing...</div>'
+    258:       : p.issues.length ? p.issues.map(function (t) { return '<div class="warn">' + esc(t) + '</div>'; }).join('')
+    259:       : '<div class="warn good">Looks fine</div>';
+    260:     return '<div class="photo"><img src="' + esc(p.preview) + '" alt="">' +
+    261:       '<div class="info"><strong>' + esc(p.name) + '</strong> <span class="hint">' + esc(size) + '</span>' + state + '</div>' +
+    262:       '<button data-remove="' + i + '">Remove</button></div>';
+    263:   }).join('');
+    264: (blank)
+    265:   var ready = photos.filter(function (p) { return p.data; }).length;
+    266:   $('read').disabled = ready === 0;
+    267:   $('read').textContent = ready > 1 ? 'Read ' + ready + ' photos' : 'Read photo';
+    268:   $('clear').className = photos.length > 1 ? '' : 'hidden';
+    269: }
+    270: (blank)
+    271: $('photos').addEventListener('click', function (e) {
+    272:   var k = e.target.dataset ? e.target.dataset.remove : undefined;
+    273:   if (k === undefined) return;
+    274:   photos.splice(Number(k), 1);
+    275:   photos.forEach(function (p, i) { p.name = 'Photo ' + (i + 1); });
+    276:   drawPhotos();
+    277: });
+    278: (blank)
+    279: $('clear').addEventListener('click', function () { photos = []; drawPhotos(); });
+    280: (blank)
+    281: function takeFiles(e) {
+    282:   var list = e.target.files || [];
+    283:   for (var i = 0; i < list.length; i++) addPhoto(list[i]);
+    284:   say('');
+    285:   try { e.target.value = ''; } catch (err) { /* some browsers do not allow this */ }
+    286: }
+    287: $('cam').addEventListener('change', takeFiles);
+    288: $('pick').addEventListener('change', takeFiles);
+    289: (blank)
+    290: (blank)
+    291: // ---- reading ----
+    292: (blank)
+    293: function readOne(p) {
+    294:   return new Promise(function (resolve, reject) {
+    295:     google.script.run
+    296:       .withSuccessHandler(resolve)
+    297:       .withFailureHandler(reject)
+    298:       .readRegister(p.data, p.mime, $('mode').value, $('section').value);
+    299:   });
+    300: }
+    301: (blank)
+    302: async function readAll() {
+    303:   var todo = photos.filter(function (p) { return p.data; });
+    304:   if (!todo.length) return;
+    305:   $('read').disabled = true;
+    306:   $('rows').innerHTML = '';
+    307:   $('savebar').style.display = 'none';
+    308:   rows = [];
+    309:   var failed = [];
+    310: (blank)
+    311: (blank)
+    312:   for (var i = 0; i < todo.length; i++) {
+    313:     say('Reading ' + todo[i].name + ' (' + (i + 1) + ' of ' + todo.length + '), this can take up to a minute...');
+    314:     try {
+    315:       var res = await readOne(todo[i]);
+    316:       lastInfo = res.info;
+    317:       res.rows.forEach(function (r) { r.include = true; r.photo = todo[i].name; rows.push(r); });
+    318:     } catch (err) {
+    319:       var msg = (err && err.message) ? err.message : String(err);
+    320:       failed.push(todo[i].name + ': ' + msg);
+    321:       if (/^Section /.test(msg)) break; // same wrong section for every photo, no point going on
+    322:     }
+    323:   }
+    324: (blank)
+    325:   $('read').disabled = false;
+    326:   var text = rows.length + ' rows read.';
+    327:   var needCheck = rows.filter(function (r) { return r.status !== 'OK'; }).length;
+    328:   if (rows.length) text += ' ' + (needCheck ? needCheck + ' need a look before saving.' : 'All look fine.');
+    329:   if (lastInfo) text += ' Lists loaded: ' + lastInfo.items + ' items, ' + lastInfo.machineItems + ' machine items, ' + lastInfo.operators + ' operators.';
+    330: (blank)
+    331:   var warn = [];
+    332:   if (lastInfo && !lastInfo.items) warn.push('ItemMaster tab is empty or not found, so every item code is only a guess.');
+    333:   if (lastInfo && !lastInfo.operators) warn.push('Operators tab is empty or not found.');
+    334:   if (failed.length) warn.push('Failed: ' + failed.join(' | '));
+    335:   say(text + (warn.length ? ' ' + warn.join(' ') : ''), warn.length > 0 || !rows.length);
+    336: (blank)
+    337:   if (rows.length) draw();
+    338: }
+    339: (blank)
+    340: $('read').addEventListener('click', readAll);
+    341: (blank)
+    342: (blank)
+    343: // ---- review cards ----
+    344: (blank)
+    345: function input(i, key, label, type, cls, hint) {
+    346:   return '<div>' + (cls ? ' class="' + cls + '"' : '') + '<label>' + label + '<input type="' + type + '" data-i="' + i + '" data-k="' + key + '" value="' + esc(rows[i][key]) + '"></label>' +
+    347:     (hint ? '<span class="hint" id="hint' + i + '">' + hint + '</span>' : '') + '</div>';
+    348: }
+    349: (blank)
+    350: function hours(minutes) {
+    351:   var m = Number(minutes);
+    352:   return isNaN(m) ? '' : '= ' + (Math.round(m / 6) / 10) + ' h';
+    353: }
+    354: (blank)
+    355: function itemField(i) {
+    356:   var r = rows[i];
+    357:   if (r.cands && r.cands.length > 1) {
+    358:     var options = r.cands.map(function (c) {
+    359:       return '<option' + (c === r.item ? ' selected' : '') + '>' + esc(c) + '</option>';
+    360:     }).join('');
+    361:     return '<div><label>Item code<select data-i="' + i + '" data-k="item">' + options + '</select></label></div>';
+    362:   }
+    363:   return input(i, 'item', 'Item code', 'text');
+    364: }
+    365: (blank)
+    366: function draw() {
+    367:   $('rows').innerHTML = rows.map(function (r, i) {
+    368:     return '<div class="row" id="row' + i + '">' +
+    369:       '<div class="head"><span><span class="badge ' + r.status + '">' + r.status + '</span>' +
+    370:       (photos.length > 1 ? ' <span class="hint">' + esc(r.photo) + '</span>' : '') + '</span>' +
+    371:       '<label class="inc"><input type="checkbox" data-i="' + i + '" data-k="include" checked> Save this row</label></div>' +
+    372:       '<div class="grid">' +
+    373:       input(i, 'mc', 'M/C no', 'text') + input(i, 'shift', 'Shift', 'text') +
+    374:       input(i, 'date', 'Date', 'date') + itemField(i) +
+    375:       input(i, 'operator', 'Operator', 'text', 'full') +
+    376:       input(i, 'feed', 'Feed rate (manual)', 'number') + input(i, 'prodTime', 'Prod time (min)', 'number', '', hours(r.prodTime)) +
+    377:       input(i, 'qty', 'Prod qty', 'number') + input(i, 'section', 'Section', 'text') +
+    378:       input(i, 'operation', 'Operation', 'text', 'full') +
+    379:       '</div>' +
+    380:       '<div class="note">Part ' + esc(r.partNo) + ' ' + esc(r.partName) +
+    381:       ' | plan ' + esc(r.planHrs) + ' h, downtime ' + esc(r.downHrs) + '
+    382:       h' + (r.downDetail ? ' (' + esc(r.downDetail) + ')' : '') +
+    383:       (r.planQty !== '' ? ' | plan qty ' + esc(r.planQty) : '') + (r.effPct !== '' ? ', register eff ' + esc(r.effPct) + '%' : '') +
+    384:       (r.notes ? '<br>' + esc(r.notes) : '') + '</div>' +
+    385:       '</div>';
+    386:   }).join('');
+    387:   $('savebar').style.display = 'block';
+    388: }
+    389: (blank)
+    390: $('rows').addEventListener('input', function (e) {
+    391:   var t = e.target;
+    392:   var i = t.dataset.i;
+    393:   var k = t.dataset.k;
+    394:   if (i === undefined) return;
+    395:   rows[i][k] = t.type === 'checkbox' ? t.checked : t.value;
+    396:   if (k === 'include') $('row' + i).classList.toggle('off', !t.checked);
+    397:   else rows[i].edited = true;
+    398:   if (k === 'prodTime' && $('hint' + i)) $('hint' + i).textContent = hours(t.value);
+    399: });
+    400: (blank)
+    
+    Lines 401–432 (not transcribed, beyond the 400-line cap) continue the save handler and close with </script>, </body> and </html> on line 432. No line in 1–400 was unreadable in full. Points worth noting from the transcription: the input rule is split across numbered lines 58 (selector), 59 (properties) and 60 (closing "}"); the "input" helper's return is split across lines 346–347; the review-card note is split across lines 380–382; and there are two blank lines (310–311) between "var failed = [];" and the "for" loop in readAll, which I confirmed with an enlarged gutter view. One caution: in the stylesheet the absolute numbers around lines 55–62 rest on the gutter reading (the editor wraps long rules), so a single line there could be off by one; the content and order are as shown.
+    
+    JOB 2 — verification of the four spots (each checked with an enlarged gutter view):
+    
+    1. Code.gs lines 409–411. (a) 409: (blank). 410: "// letters the registers use for a machine, and the machine prefix they mean (TM3 -> TRM-3, PE-2 / RL-2 -> ROLLING-2, DD-3 / PP-3 -> PRESS-3, D-1 -> DRILL-01)". 411: "var MACHINE_ALIAS = { TM: 'TRM', PE: 'ROLLING', RL: 'ROLLING', DD: 'PRESS', PP: 'PRESS', D: 'DRILL', DR: 'DRILL', TA: 'TAPPING' };". (b) The "(TM3 ->" row is a WRAP of line 410 — it has NO gutter number of its own. (c) It does NOT start with "//" (it starts with "(TM3"). This clarifies the earlier 351–650 report, where line 410 had been flagged as a comment continuation: it is a wrapped comment line, not a separate numbered line.
+    
+    2. Code.gs lines 572–574. (a) 572: "// several codes with the same number (AFL-4-1075 and AFL-D-1075): the one the section's own list knows wins". 573: "function preferSection(list) {". 574: "if (list.length < 2 || !section || !m.explicitSecItem) return list;". (b) The "the section's own list knows wins" row is a WRAP of line 572 — it has NO gutter number of its own. (c) It does NOT start with "//" (it starts with "the section's"). Same clarification as spot 1 for the earlier 351–650 report.
+    
+    3. Code.gs lines 1214–1218 (the end of the file). The last line number of the file is 1218. (a) 1214: "sh.appendRow([new Date(), saved, skipped, edited, checks, news, saved ? Math.round((saved - edited) / saved * 100) : '']);" (one numbered line wrapping to two rows). 1215: "} catch (e) {". 1216: "// the log must never stop an entry from being saved". 1217: "}". 1218: "}" — a lone "}" line, the last line of the file, closing the function that starts at line 1206. The function at the end is NOT called saveRunSummary: it is "function logRun_(saved, skipped, edited, checks, news) {" (line 1206, with a trailing underscore), preceded by the comment "// one line per Save in the Log tab, handy for showing numbers in the demo" (line 1205) and two blank lines (1203–1204). I searched Code.gs for "saveRunSummary" with the editor's Find and it returned "No results" — that identifier does not occur in Code.gs at all.
+    
+    4. master.gs lines 73–75. (a) 73: "// a row whose machine belongs to another section is a typing mistake (CNC section with CLG-3), do not learn from it". 74: "var expected = sectionFor_(mc, null);". 75: "if (expected && sec && expected.toLowerCase() !== sec.toLowerCase() &&" (its continuation, "(CROSS_OK[sec] || []).indexOf(mc.split('-')[0]) < 0) return;", is line 76, which HAS its own gutter number). (b) The "(CNC section with CLG-3), do not learn from it" row is a WRAP of line 73 — it has NO gutter number of its own. (c) It does NOT start with "//" (it starts with "(CNC"). This CORRECTS the earlier list.gs/master.gs report, which had stated that line 74 was the comment continuation "(CNC section with CLG-3), do not learn from it" as a separate numbered line without "//". That was wrong: the comment is a single numbered line 73, and line 74 is "var expected = sectionFor_(mc, null);". The earlier master.gs line numbers from 74 onward were therefore one too high; the file total of 161 lines (confirmed by the editor's go-to-line prompt, "between 1 and 161") still stands, so the earlier transcription must also have undercounted by one line elsewhere — a full re-check of master.gs would be needed to pin that down, and I have not done one here.
+    
+    Nothing was edited, changed, run or deleted. Tabs left open: t1 (the "Testing" sheet) and t2 (the Apps Script editor, currently showing Code.gs).Index.html lines 401-432 (verified read 2026-11-27): save handler — takes selected rows, applies forced date if set, disables Save, calls google.script.run.saveRows(chosen); on success reports saved count + skipped-as-duplicates list, clears rows/photos/savebar; on failure re-enables Save and shows the error. Line 432 is </html>. File total 432 lines confirmed.
